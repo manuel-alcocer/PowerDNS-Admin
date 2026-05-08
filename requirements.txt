@@ -1,16 +1,16 @@
 Authlib==1.6.11
-Flask-Assets==2.0
-Flask-Login==0.6.2
-Flask-Mail==0.9.1
-Flask-Migrate==2.5.3
-Flask-SQLAlchemy==2.5.1
-Flask-SSLify==0.1.5
-Flask-SeaSurf==1.1.1
-Flask-Session==0.4.0
-Flask==2.2.5
+Flask-Assets==2.1.0
+Flask-Login==0.6.3
+Flask-Mail==0.10.0
+Flask-Migrate==4.1.0
+Flask-SQLAlchemy==3.1.1
+Flask-SeaSurf==2.0.0
+Flask-Session==0.8.0
+Flask==3.1.3
 Jinja2==3.1.6
 PyYAML==6.0.1
-SQLAlchemy==1.4.51
+SQLAlchemy==2.0.49
+packaging==26.2
 #alembic==1.9.0
 bcrypt==4.1.2
 bravado-core==5.17.1
@@ -20,9 +20,9 @@ configobj==5.0.9
 cryptography==46.0.7
 cssmin==0.2.0
 dnspython>=2.3.0
-flask_session_captcha==1.3.0
+flask_session_captcha==1.5.0
 gunicorn==22.0.0
-itsdangerous==2.1.2
+itsdangerous==2.2.0
 jsonschema[format]>=2.5.1,<4.0.0 # until https://github.com/Yelp/bravado-core/pull/385
 lima==0.5
 lxml==6.1.0
@@ -40,7 +40,7 @@ qrcode==7.3.1
 requests==2.33.0
 rjsmin==1.2.1
 webcolors==1.12
-werkzeug==2.3.8
+werkzeug==3.1.8
 zipp==3.19.1
 rcssmin==1.1.1
 zxcvbn==4.4.28

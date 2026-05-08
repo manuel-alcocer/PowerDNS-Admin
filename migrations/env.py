@@ -70,10 +70,11 @@ def run_migrations_online():
                                 poolclass=pool.NullPool)
 
     connection = engine.connect()
+    # Flask-Migrate 4 supplies render_as_batch=True for SQLite via
+    # configure_args, so we must not also pass it explicitly here.
     context.configure(connection=connection,
                       target_metadata=target_metadata,
                       process_revision_directives=process_revision_directives,
-                      render_as_batch=config.get_main_option('sqlalchemy.url').startswith('sqlite:'),
                       **current_app.extensions['migrate'].configure_args)
 
     try:
