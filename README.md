@@ -2,8 +2,12 @@
 
 A PowerDNS web interface with advanced features.
 
-[![CodeQL](https://github.com/PowerDNS-Admin/PowerDNS-Admin/actions/workflows/codeql-analysis.yml/badge.svg?branch=master)](https://github.com/PowerDNS-Admin/PowerDNS-Admin/actions/workflows/codeql-analysis.yml)
-[![Docker Image](https://github.com/PowerDNS-Admin/PowerDNS-Admin/actions/workflows/build-and-publish.yml/badge.svg?branch=master)](https://github.com/PowerDNS-Admin/PowerDNS-Admin/actions/workflows/build-and-publish.yml)
+> **Personal fork — best effort, no support.**
+> This is a personal fork of [PowerDNS-Admin](https://github.com/PowerDNS-Admin/PowerDNS-Admin),
+> which has been wound down upstream (see [the upstream announcement](https://github.com/PowerDNS-Admin/PowerDNS-Admin/discussions/1708)).
+> It is maintained in my spare time, with no commitment to support,
+> response times, or a release cadence. Pull requests are welcome but
+> reviews are best-effort. Use at your own risk — see [LICENSE](LICENSE).
 
 #### Features:
 
@@ -76,21 +80,27 @@ You can then access PowerDNS-Admin by pointing your browser to http://localhost:
 
 ## Support
 
-**Looking for help?** Try taking a look at the project's
-[Support Guide](https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/master/.github/SUPPORT.md) or joining
-our [Discord Server](https://discord.powerdnsadmin.org).
+This fork does not provide any official support channel. The original
+project's [Support Guide](https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/master/.github/SUPPORT.md)
+and [Discord Server](https://discord.powerdnsadmin.org) belong to the
+upstream community and may help for general PowerDNS-Admin questions,
+but they are not affiliated with this fork.
 
 ## Security Policy
 
-Please see our [Security Policy](https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/master/SECURITY.md).
+See [SECURITY.md](SECURITY.md). This fork has no formal vulnerability
+response process — the file documents the situation and points to
+upstream for coordinated disclosure of issues that also affect it.
 
 ## Contributing
 
-Please see our [Contribution Guide](https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/master/docs/CONTRIBUTING.md).
+PRs are welcome and reviewed on a best-effort basis. There is no
+contribution agreement or required process beyond keeping the change
+focused and the existing tests passing.
 
 ## Code of Conduct
 
-Please see our [Code of Conduct Policy](https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/master/docs/CODE_OF_CONDUCT.md).
+Please see the upstream [Code of Conduct Policy](https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/master/docs/CODE_OF_CONDUCT.md).
 
 ## License
 
