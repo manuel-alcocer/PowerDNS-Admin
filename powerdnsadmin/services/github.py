@@ -18,9 +18,7 @@ def github_oauth():
     authlib_params = {
         'client_id': Setting().get('github_oauth_key'),
         'client_secret': Setting().get('github_oauth_secret'),
-        'request_token_params': {'scope': Setting().get('github_oauth_scope')},
         'api_base_url': Setting().get('github_oauth_api_url'),
-        'request_token_url': None,
         'client_kwargs': {'scope': Setting().get('github_oauth_scope')},
         'fetch_token': fetch_github_token,
         'update_token': update_token
