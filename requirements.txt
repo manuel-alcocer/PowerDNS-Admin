@@ -17,7 +17,7 @@ bravado-core==5.17.1
 certifi==2024.7.4
 cffi==1.15.1
 configobj==5.0.9
-cryptography==44.0.1
+cryptography==46.0.7
 cssmin==0.2.0
 dnspython>=2.3.0
 flask_session_captcha==1.3.0
@@ -25,19 +25,19 @@ gunicorn==22.0.0
 itsdangerous==2.1.2
 jsonschema[format]>=2.5.1,<4.0.0 # until https://github.com/Yelp/bravado-core/pull/385
 lima==0.5
-lxml==5.3.0
+lxml==6.1.0
 mysqlclient==2.2.1
 passlib==1.7.4
 #pyOpenSSL==22.1.0
-pyasn1==0.4.8
+pyasn1==0.6.3
 pyotp==2.8.0
-pytest==7.4.4
+pytest==9.0.3
 python-ldap==3.4.5
 python3-saml==1.15.0
 pytimeparse==1.1.8
 pytz==2022.7.1
 qrcode==7.3.1
-requests==2.32.4
+requests==2.33.0
 rjsmin==1.2.1
 webcolors==1.12
 werkzeug==2.3.8
