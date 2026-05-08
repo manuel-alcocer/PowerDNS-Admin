@@ -53,30 +53,48 @@ def create_app(config=None):
     # Load any settings defined with environment variables
     AppSettings.load_environment(app)
 
-    # HSTS
+    # HSTS — Flask-SSLify was abandoned in 2015, so we set the header
+    # ourselves. HTTP -> HTTPS redirection is left to the reverse proxy.
     if app.config.get('HSTS_ENABLED'):
-        from flask_sslify import SSLify
-        _sslify = SSLify(app)  # lgtm [py/unused-local-variable]
-
-    # Load Flask-Session
-    app.config['SESSION_TYPE'] = app.config.get('SESSION_TYPE')
-    if 'SESSION_TYPE' in os.environ:
-        app.config['SESSION_TYPE'] = os.environ.get('SESSION_TYPE')
-
-    sess = Session(app)
-
-    # create sessions table if using sqlalchemy backend
-    if os.environ.get('SESSION_TYPE') == 'sqlalchemy':
-        sess.app.session_interface.db.create_all()
+        @app.after_request
+        def _set_hsts_header(response):
+            response.headers.setdefault(
+                'Strict-Transport-Security',
+                'max-age=31536000; includeSubDomains'
+            )
+            return response
 
     # SMTP
     app.mail = Mail(app)
 
-    # Load app's components
+    # Load app's components. Flask-SQLAlchemy 3 forbids registering more
+    # than one SQLAlchemy instance on the same app, and Flask-Session 0.8
+    # registers its own when SESSION_TYPE=sqlalchemy unless we hand it
+    # ours, so init the DB first and pass it along.
     assets.init_app(app)
     models.init_app(app)
     routes.init_app(app)
     services.init_app(app)
+
+    # Load Flask-Session, reusing the SQLAlchemy instance from models
+    app.config['SESSION_TYPE'] = app.config.get('SESSION_TYPE')
+    if 'SESSION_TYPE' in os.environ:
+        app.config['SESSION_TYPE'] = os.environ.get('SESSION_TYPE')
+
+    if app.config.get('SESSION_TYPE') == 'sqlalchemy':
+        from .models.base import db
+        app.config['SESSION_SQLALCHEMY'] = db
+
+    Session(app)
+
+    # create sessions table if SESSION_TYPE is set to sqlalchemy in the
+    # environment. Gated on the env var, not app.config, because the
+    # Docker build calls the factory to discover assets and we must
+    # not touch the database at that point.
+    if os.environ.get('SESSION_TYPE') == 'sqlalchemy':
+        from .models.base import db
+        with app.app_context():
+            db.create_all()
 
     # Register filters
     app.jinja_env.filters['display_record_name'] = utils.display_record_name

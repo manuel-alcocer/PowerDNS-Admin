@@ -7,13 +7,13 @@ import ipaddress
 import base64
 import string
 from zxcvbn import zxcvbn
-from distutils.util import strtobool
 from yaml import Loader, load
 from flask import Blueprint, render_template, make_response, url_for, current_app, g, session, request, redirect, abort
 from flask_login import login_user, logout_user, login_required, current_user
 
 from .base import captcha, csrf, login_manager
 from ..lib import utils
+from ..lib.utils import strtobool
 from ..decorators import dyndns_login_required
 from ..models.base import db
 from ..models.user import User, Anonymous
@@ -39,6 +39,7 @@ github = None
 azure = None
 oidc = None
 saml = None
+_modules_registered = False
 
 index_bp = Blueprint('index',
                      __name__,
@@ -46,13 +47,17 @@ index_bp = Blueprint('index',
                      url_prefix='/')
 
 
-@index_bp.before_app_first_request
+# Flask 3 removed before_app_first_request, so we use a sentinel-guarded
+# before_request hook that runs once per app instance. Registration must
+# stay lazy because the OAuth/SAML providers read settings from the DB,
+# and the test suite creates the app before applying migrations.
+@index_bp.before_request
 def register_modules():
-    global google
-    global github
-    global azure
-    global oidc
-    global saml
+    global _modules_registered
+    global google, github, azure, oidc, saml
+    if _modules_registered:
+        return
+    _modules_registered = True
     google = google_oauth()
     github = github_oauth()
     azure = azure_oauth()

@@ -6,8 +6,19 @@ import ipaddress
 import idna
 
 from collections.abc import Iterable
-from distutils.version import StrictVersion
+from packaging.version import Version
 from urllib.parse import urlparse
+
+
+def strtobool(val):
+    """Replacement for distutils.util.strtobool, which was removed in
+    Python 3.12. Returns 1 for truthy strings, 0 for falsy ones."""
+    val = val.lower()
+    if val in ('y', 'yes', 't', 'true', 'on', '1'):
+        return 1
+    if val in ('n', 'no', 'f', 'false', 'off', '0'):
+        return 0
+    raise ValueError("invalid truth value %r" % (val,))
 
 
 def auth_from_url(url):
@@ -188,7 +199,7 @@ def pdns_api_extended_uri(version):
     """
     Check the pdns version
     """
-    if StrictVersion(version) >= StrictVersion('4.0.0'):
+    if Version(version) >= Version('4.0.0'):
         return "/api/v1"
     else:
         return ""
