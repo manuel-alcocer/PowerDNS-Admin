@@ -19,7 +19,6 @@ def oidc_oauth():
         'client_id': Setting().get('oidc_oauth_key'),
         'client_secret': Setting().get('oidc_oauth_secret'),
         'api_base_url': Setting().get('oidc_oauth_api_url'),
-        'request_token_url': None,
         'client_kwargs': {'scope': Setting().get('oidc_oauth_scope')},
         'fetch_token': fetch_oidc_token,
         'update_token': update_token

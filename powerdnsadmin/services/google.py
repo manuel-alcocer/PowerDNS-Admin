@@ -19,7 +19,6 @@ def google_oauth():
         'client_id': Setting().get('google_oauth_client_id'),
         'client_secret': Setting().get('google_oauth_client_secret'),
         'api_base_url': Setting().get('google_base_url'),
-        'request_token_url': None,
         'client_kwargs': {'scope': Setting().get('google_oauth_scope')},
         'fetch_token': fetch_google_token,
         'update_token': update_token

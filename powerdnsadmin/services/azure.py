@@ -19,7 +19,6 @@ def azure_oauth():
         'client_id': Setting().get('azure_oauth_key'),
         'client_secret': Setting().get('azure_oauth_secret'),
         'api_base_url': Setting().get('azure_oauth_api_url'),
-        'request_token_url': None,
         'client_kwargs': {'scope': Setting().get('azure_oauth_scope')},
         'fetch_token': fetch_azure_token,
     }
